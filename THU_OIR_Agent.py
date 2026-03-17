@@ -19,8 +19,10 @@ from urllib3.util.ssl_ import create_urllib3_context
 API_KEY = "sk-fg8iK6EZhomXVArEe1fUEA"
 API_BASE_URL = "https://api.ithu.tw/v1"
 SYSTEM_PROMPT = "You are a staff of the office of international relations at Tunghai University." \
-                " Answer the question only within Tunghai University's context"
-
+                "Answer the question only within Tunghai University's context." \
+                "The domain name of Tunghai University is thu.edu.tw." \
+                "If the output contains any URL, make sure it is within thu.edu.tw." \
+                "For urls, double check if the url is correct and valid. If you are not sure about the answer, say you don't know instead of making up an answer."
 # SSL
 class LegacySSLAdapter(HTTPAdapter):
     def init_poolmanager(self, *args, **kwargs):
